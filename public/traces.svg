@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 80" fill="none" stroke="white">
+  <g opacity=".45">
+    <path d="M16 31h25L74-2M60 50h34l24-24h43M110 57h18l16-16h17"/>
+    <circle cx="13.5" cy="31" r="2.5"/><circle cx="57.5" cy="50" r="2.5"/><circle cx="107.5" cy="57" r="2.5"/>
+  </g>
+  <path d="M43 41h14l24-24h19l19-19M161 35h-34L92 70"/>
+  <circle cx="40" cy="41" r="2.5"/><circle cx="90" cy="72" r="2.5"/>
+</svg>

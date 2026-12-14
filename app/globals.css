@@ -1,0 +1,329 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-geist), sans-serif;
+  --font-mono: var(--font-geist-mono), monospace;
+  --color-vault: #080c16;
+  --color-muted: #a8b2c6;
+  --color-line: #ffffff1a;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-cyan-300);
+    outline-offset: 5px;
+  }
+
+  ::selection {
+    background: #5454c0;
+    color: white;
+  }
+}
+
+@layer components {
+  .shell {
+    width: min(87%, 75rem);
+    margin-inline: auto;
+  }
+
+  .skip-link {
+    @apply fixed start-5 top-4 z-20 -translate-y-24 rounded-lg bg-white px-4 py-2 text-slate-950 focus:translate-y-0;
+  }
+
+  .brand {
+    gap: 0.6rem;
+    font-size: 1.55rem;
+  }
+
+  footer .brand {
+    font-size: 1.125rem;
+    gap: 0.45rem;
+  }
+
+  footer .brand img {
+    width: 1.6rem;
+  }
+
+  .primary-nav {
+    @apply items-center gap-10 text-[0.95rem] font-medium text-muted;
+  }
+
+  .primary-nav a {
+    position: relative;
+    padding-block: 0.75rem;
+  }
+
+  .primary-nav [aria-current] {
+    color: white;
+  }
+
+  .primary-nav [aria-current]::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 2px;
+    background: linear-gradient(90deg, #8174ff, #47dfff);
+    border-radius: 1rem;
+    box-shadow: 0 1px 12px #646cff77;
+  }
+
+  .hero {
+    @apply relative grid items-center;
+    grid-template-columns: 47% 53%;
+    padding-block: clamp(4rem, 5.8vw, 5.25rem);
+  }
+
+  .eyebrow {
+    @apply flex items-center gap-3 font-mono text-xs font-medium uppercase tracking-[0.16em] text-cyan-300;
+  }
+
+  .eyebrow::before {
+    content: "";
+    width: 1.65rem;
+    height: 0.9rem;
+    transform: skewX(-27deg);
+    margin-left: 0.25rem;
+    background: linear-gradient(90deg, #7161ff 22%, transparent 22% 39%, #5a9aff 39% 61%, transparent 61% 78%, #49dfec 78%);
+  }
+
+  .hero-title {
+    font-size: clamp(3rem, 6.3vw, 5.4rem);
+    letter-spacing: -0.047em;
+    line-height: 1.045;
+    margin-block: 1.5rem;
+  }
+
+  .gradient-text {
+    background: linear-gradient(95deg, #9180ff, #6f8dff 41%, #3fe1f1 98%);
+    background-clip: text;
+    color: transparent;
+  }
+
+  .hero-description {
+    max-width: 26em;
+    font-size: clamp(1rem, 1.38vw, 1.2rem);
+    line-height: 1.65;
+    text-wrap: balance;
+  }
+
+  .button {
+    @apply inline-flex min-h-13 items-center justify-center gap-2.5 rounded-xl border px-6 text-[0.96rem] font-semibold text-white transition-colors;
+  }
+
+  .button-primary {
+    background: linear-gradient(105deg, #6352f5, #5045ed);
+    border-color: #847fff88;
+    box-shadow: inset 0 1px 0 #ffffff24, 0 5px 30px #4e46ee32;
+  }
+
+  .button-primary:hover {
+    filter: brightness(1.12);
+  }
+
+  .button-secondary {
+    @apply border-white/15 bg-white/4 hover:border-white/30 hover:bg-white/8;
+  }
+
+  .keyboard {
+    position: relative;
+    width: 104%;
+    container-type: inline-size;
+    isolation: isolate;
+  }
+
+  .keyboard::before,
+  .keyboard::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    inset: -44% -52% -38% -42%;
+  }
+
+  .keyboard::before {
+    background:
+      radial-gradient(ellipse 34% 44% at 64% 40%, #00beff31, transparent),
+      radial-gradient(ellipse 33% 42% at 37% 57%, #6042ff4a, transparent),
+      radial-gradient(ellipse closest-side, #192b5177, transparent);
+  }
+
+  .keyboard::after {
+    background-image: linear-gradient(#84abff14 1px, transparent 1px), linear-gradient(90deg, #84abff14 1px, transparent 1px);
+    background-size: 2.75rem 2.75rem;
+    mask-image: radial-gradient(ellipse 49% 50%, black 10%, transparent 86%);
+  }
+
+  .keyboard img {
+    filter: drop-shadow(0 1.8rem 1.2rem #0203129e);
+  }
+
+  .callout {
+    position: absolute;
+    white-space: nowrap;
+    font-size: clamp(0.62rem, 1.75cqw, 0.72rem);
+    letter-spacing: 0.115em;
+    color: #bac8e0;
+    padding-bottom: 0.6em;
+    border-bottom: 1px solid var(--wire);
+  }
+
+  .callout-top {
+    --wire: #a195ff99;
+    --dot: #a091ff;
+    --length: 14.5cqw;
+    top: 5%;
+    left: 5%;
+    width: 24%;
+  }
+
+  .callout-bottom {
+    --wire: #57deff8c;
+    --dot: #60e9ff;
+    --length: 25cqw;
+    bottom: 11%;
+    right: 1%;
+    width: 24%;
+    text-align: right;
+  }
+
+  .callout::before,
+  .callout::after {
+    content: "";
+    position: absolute;
+    background: var(--wire);
+    width: 1px;
+    height: var(--length);
+    right: 0;
+    top: 100%;
+  }
+
+  .callout::after {
+    top: calc(100% + var(--length));
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--dot);
+    box-shadow: 0 0 0 4px #070f2966, 0 0 0 5px var(--wire), 0 0 16px var(--dot);
+    transform: translate(42%, -50%);
+  }
+
+  .callout-bottom::before {
+    left: 0;
+    top: auto;
+    bottom: -1px;
+  }
+
+  .callout-bottom::after {
+    left: 0;
+    top: auto;
+    bottom: var(--length);
+    transform: translate(-42%, 50%);
+  }
+
+  .panel {
+    @apply rounded-2xl border border-white/10;
+    background: linear-gradient(118deg, #131929ea, #0f1523cc);
+    box-shadow: inset 0 1px 0 #ffffff03;
+  }
+
+  .icon-box {
+    @apply grid size-12 place-items-center rounded-xl border border-current/20 bg-current/10;
+  }
+
+  .feature .icon-box::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto auto;
+    width: min(44%, 10rem);
+    aspect-ratio: 2;
+    background: currentColor;
+    mask: url("/traces.svg") center / contain no-repeat;
+    opacity: 0.28;
+  }
+
+  @media (width < 64rem) {
+    .shell {
+      width: 91%;
+    }
+
+    .button {
+      @apply min-h-12 gap-2 px-4 text-sm;
+    }
+  }
+
+  @container (width < 28rem) {
+    .callout {
+      font-size: clamp(0.55rem, 2.8cqw, 0.64rem);
+      letter-spacing: 0.05em;
+      padding-bottom: 0.45em;
+    }
+
+    .callout-top {
+      left: 0;
+      width: 29%;
+      top: 0;
+    }
+
+    .callout-bottom {
+      --length: 25.5cqw;
+      bottom: 7%;
+      width: 30%;
+      right: -1%;
+    }
+  }
+
+  @media (width < 48rem) {
+    .shell {
+      width: min(89%, 34rem);
+    }
+
+    .brand {
+      font-size: 1.3rem;
+    }
+
+    .brand img {
+      width: 1.9rem;
+    }
+
+    .primary-nav {
+      @apply absolute inset-x-0 top-full flex-col gap-1 border-y border-line bg-vault p-4 shadow-2xl;
+    }
+
+    .primary-nav a {
+      @apply w-full rounded-lg px-5;
+    }
+
+    .primary-nav [aria-current] {
+      @apply bg-indigo-400/10 text-indigo-300;
+    }
+
+    .primary-nav [aria-current]::after {
+      display: none;
+    }
+
+    .hero {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+      padding-block: 3.5rem;
+    }
+
+    .hero-title {
+      font-size: clamp(2.85rem, 13.8vw, 4.7rem);
+      margin-block: 1.25rem;
+    }
+
+    .keyboard {
+      width: 100%;
+    }
+  }
+
+  @media (width < 23rem) {
+    .button {
+      @apply gap-1.5 px-3 text-[0.81rem];
+    }
+  }
+}
