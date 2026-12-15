@@ -7,12 +7,17 @@ const links = [
   { href: "/about", label: "About" },
 ];
 
+function currentLink(pathname, href) {
+  if (pathname === href) return "page";
+  if (pathname?.startsWith(`${href}/`)) return "location";
+}
+
 export default function NavLinks({ pathname, onNavigate }) {
   return links.map(({ href, label }) => (
     <Link
       key={href}
       href={href}
-      aria-current={pathname === href ? "page" : undefined}
+      aria-current={currentLink(pathname, href)}
       onClick={onNavigate}
       className="transition-colors hover:text-white"
     >
