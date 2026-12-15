@@ -17,7 +17,7 @@ const architecture = [
   {
     icon: Database,
     title: "REST API and CRUD",
-    description: "The catalog reads product records from a REST API. The management panel will add the remaining CRUD operations to create, update, and delete products.",
+    description: "The management panel creates, updates, and deletes products through a REST API. Your browser stores their IDs so the catalog can fetch the latest details.",
   },
 ];
 
@@ -33,7 +33,7 @@ export default function About() {
           <ul className="mt-6 list-disc space-y-4 pl-5 leading-relaxed text-muted marker:text-cyan-300">
             <li>Browse featured hardware and filter the catalog by brand.</li>
             <li>Search by name or spec and hide products with missing details.</li>
-            <li>A future management panel will let you add and update gear as your setup changes.</li>
+            <li>Add your own gear, edit its details, or duplicate a read-only demo product.</li>
           </ul>
         </section>
         <section className="lg:col-span-3">

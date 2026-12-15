@@ -4,6 +4,7 @@ import { useState } from "react";
 import { CircleAlert, Search, SearchX } from "lucide-react";
 import { normalizeSpecs } from "../lib/api";
 import ProductCard from "./ProductCard";
+import useCustomProducts from "./useCustomProducts";
 
 const brands = ["Apple", "Google", "Samsung", "Beats"];
 
@@ -23,6 +24,7 @@ function matchesSearch(item, query) {
 }
 
 export default function ProductCatalog({ initialProducts, fetchError }) {
+  const { products: customProducts, loading, error } = useCustomProducts();
   const [search, setSearch] = useState("");
   const [brand, setBrand] = useState("All");
   const [specsOnly, setSpecsOnly] = useState(false);
@@ -33,30 +35,34 @@ export default function ProductCatalog({ initialProducts, fetchError }) {
     setSpecsOnly(false);
   }
 
-  if (fetchError) {
-    return (
-      <p role="alert" className="panel flex items-center gap-3 p-6">
-        <CircleAlert className="shrink-0 text-rose-300" aria-hidden="true" />
-        {fetchError}
-      </p>
-    );
-  }
-
-  if (!initialProducts.length) {
-    return <p className="panel p-6 text-muted">No products are available yet.</p>;
-  }
-
+  const customIds = new Set(customProducts.map((item) => String(item.id)));
+  const products = [...customProducts, ...initialProducts.filter((item) => !customIds.has(String(item.id)))];
   const query = search.trim().toLowerCase();
-  const filteredProducts = initialProducts.filter(
+  const filteredProducts = products.filter(
     (item) =>
       (brand === "All" || getBrand(item.name) === brand) &&
       (!specsOnly || item.data != null) &&
       matchesSearch(item, query),
   );
+  const count = filteredProducts.length;
+  const noMatches = !loading && products.length > 0 && count === 0;
+  const empty = !loading && !error && !fetchError && !products.length;
 
   return (
     <section aria-labelledby="catalog-title">
       <h2 id="catalog-title" className="sr-only">Browse products</h2>
+      {fetchError && (
+        <p role="alert" className="panel mb-5 flex items-center gap-3 p-5">
+          <CircleAlert className="shrink-0 text-rose-300" aria-hidden="true" />
+          Couldn’t load demo products. {fetchError}
+        </p>
+      )}
+      {error && (
+        <p role="alert" className="panel mb-5 flex items-center gap-3 p-5">
+          <CircleAlert className="shrink-0 text-rose-300" aria-hidden="true" />
+          Couldn’t load custom products. {error}
+        </p>
+      )}
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:gap-8">
         <label className="relative flex flex-1 items-center">
           <span className="sr-only">Search by product name or spec value</span>
@@ -96,17 +102,19 @@ export default function ProductCatalog({ initialProducts, fetchError }) {
           ))}
         </div>
         <p role="status" className="text-sm text-muted tabular-nums">
-          {filteredProducts.length} {filteredProducts.length === 1 ? "product" : "products"}
+          {loading ? "Loading custom products…" : `${count} ${count === 1 ? "product" : "products"}`}
         </p>
       </div>
 
-      {filteredProducts.length ? (
+      {count > 0 && (
         <div className="product-grid">
           {filteredProducts.map((item, index) => (
-            <ProductCard key={item.id} item={item} eager={index < 4} />
+            <ProductCard key={item.id} item={item} eager={index < 4} custom={customIds.has(String(item.id))} />
           ))}
         </div>
-      ) : (
+      )}
+      {empty && <p className="panel p-6 text-muted">No products are available yet.</p>}
+      {noMatches && (
         <div className="panel flex flex-col items-center px-5 py-14 text-center">
           <SearchX className="text-indigo-300" size={36} aria-hidden="true" />
           <h3 className="mt-4 text-xl font-semibold tracking-tight">No matching products</h3>

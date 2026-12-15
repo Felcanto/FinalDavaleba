@@ -3,7 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import { formatPrice, normalizeSpecs } from "../lib/api";
 import ProductImage from "./ProductImage";
 
-export default function ProductCard({ item, eager = false }) {
+export default function ProductCard({ item, eager = false, custom = false }) {
   const { specs, price } = normalizeSpecs(item.data);
 
   return (
@@ -15,6 +15,11 @@ export default function ProductCard({ item, eager = false }) {
       >
         <div className="product-visual">
           <ProductImage name={item.name} eager={eager} />
+          {custom && (
+            <span className="absolute top-3 left-3 rounded-full border border-cyan-300/25 bg-vault/85 px-3 py-1 text-xs font-medium text-cyan-200">
+              Custom
+            </span>
+          )}
           <ArrowUpRight className="absolute top-4 right-4 text-slate-400 group-hover:text-cyan-300" size={18} aria-hidden="true" />
         </div>
         <div className="p-5 wrap-anywhere">

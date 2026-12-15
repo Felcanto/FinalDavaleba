@@ -1,18 +1,18 @@
-import { SlidersHorizontal } from "lucide-react";
+import ManageDashboard from "../../components/ManageDashboard";
 import PageHeader from "../../components/PageHeader";
-import Placeholder from "../../components/Placeholder";
+import { getProducts } from "../../lib/api";
 
 export const metadata = { title: "Manage" };
 
-export default function Manage() {
+export default async function Manage() {
+  const { products, error } = await getProducts();
+
   return (
     <div className="shell py-14 md:py-20">
       <PageHeader eyebrow="Catalog tools" title="Manage" accent="products">
-        A workspace for keeping your hardware collection up to date.
+        Add gear, edit details, or make a copy of a demo product.
       </PageHeader>
-      <Placeholder icon={SlidersHorizontal} title="Management panel coming soon">
-        The upcoming panel will let you add products, review their specifications, edit listings, and remove old gear.
-      </Placeholder>
+      <ManageDashboard demoProducts={products} fetchError={error} />
     </div>
   );
 }
