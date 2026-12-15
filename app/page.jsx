@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Cpu, Layers, SlidersHorizontal, SquarePen } from "lucide-react";
+import ProductCard from "../components/ProductCard";
+import { getProducts } from "../lib/api";
 
 const features = [
   {
@@ -23,7 +25,9 @@ const features = [
   },
 ];
 
-export default function Home() {
+export default async function Home() {
+  const { products, error } = await getProducts();
+
   return (
     <div className="overflow-clip">
       <section className="hero shell" aria-labelledby="hero-title">
@@ -77,6 +81,28 @@ export default function Home() {
             <p className="mt-2 text-[0.975rem] leading-relaxed text-muted">{description}</p>
           </article>
         ))}
+      </section>
+
+      <section aria-labelledby="featured-title" className="shell pb-14 lg:pb-20">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+          <h2 id="featured-title" className="text-3xl font-bold tracking-tight md:text-4xl">
+            Featured <span className="gradient-text">Hardware</span>
+          </h2>
+          <Link href="/products" className="inline-flex items-center gap-2 text-sm font-medium text-indigo-300 hover:text-cyan-300">
+            View catalog <ArrowRight size={16} aria-hidden="true" />
+          </Link>
+        </div>
+        {error || products.length === 0 ? (
+          <p className="panel p-6 text-muted">
+            {error || "There’s no featured hardware available yet."}
+          </p>
+        ) : (
+          <div className="product-grid">
+            {products.slice(0, 4).map((item) => (
+              <ProductCard key={item.id} item={item} />
+            ))}
+          </div>
+        )}
       </section>
     </div>
   );

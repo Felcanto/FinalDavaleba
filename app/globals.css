@@ -234,6 +234,39 @@
     @apply grid size-12 place-items-center rounded-xl border border-current/20 bg-current/10;
   }
 
+  .product-grid {
+    @apply grid gap-5 sm:grid-cols-2 lg:grid-cols-4;
+  }
+
+  .product-visual {
+    @apply relative grid place-items-center border-b border-line py-3;
+    background:
+      radial-gradient(ellipse at 35% 70%, #5c47ff29, transparent 62%),
+      radial-gradient(ellipse at 70% 32%, #15c8ff17, transparent 63%),
+      #0d1423;
+  }
+
+  .brand-filter {
+    @apply min-h-10 cursor-pointer rounded-full border border-white/12 bg-white/4 px-2 text-sm font-medium text-muted transition-colors hover:border-white/30 hover:text-white sm:px-4;
+  }
+
+  .brand-filter[aria-pressed="true"] {
+    @apply border-indigo-400/60 bg-indigo-500/25 text-indigo-100;
+  }
+
+  .specs-toggle {
+    @apply h-6 w-11 cursor-pointer appearance-none rounded-full border border-white/15 bg-slate-700 p-0.5 transition-colors checked:bg-indigo-600;
+  }
+
+  .specs-toggle::before {
+    content: "";
+    @apply block size-4.5 rounded-full bg-white motion-safe:transition-transform;
+  }
+
+  .specs-toggle:checked::before {
+    transform: translateX(1.25rem);
+  }
+
   .feature .icon-box::after {
     content: "";
     position: absolute;
