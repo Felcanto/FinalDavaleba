@@ -4,7 +4,7 @@ TechVault is a dark-themed gadget catalog and inventory manager. Browse demo har
 
 ## Live Demo
 
-[Open TechVault on Vercel](https://your-project-name.vercel.app) (placeholder link)
+[Open TechVault on Vercel](https://final-davaleba.vercel.app)
 
 ## Features
 
