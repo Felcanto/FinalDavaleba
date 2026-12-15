@@ -17,7 +17,7 @@ const architecture = [
   {
     icon: Database,
     title: "REST API and CRUD",
-    description: "The management panel creates, updates, and deletes products through a REST API. Your browser stores their IDs so the catalog can fetch the latest details.",
+    description: "The management panel saves products through a REST API and keeps a copy in your browser. If the API is unavailable, you can still edit your collection on this device.",
   },
 ];
 

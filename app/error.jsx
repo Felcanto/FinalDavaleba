@@ -4,14 +4,14 @@ import Link from "next/link";
 import { CircleAlert, House, RotateCcw } from "lucide-react";
 import StatusPanel from "../components/StatusPanel";
 
-export default function Error({ reset }) {
+export default function Error({ retry }) {
   return (
     <StatusPanel
       icon={CircleAlert}
       title="Something went wrong"
       message="We couldn’t display this page. Try again or head back to the home page."
     >
-      <button type="button" className="button button-primary cursor-pointer" onClick={() => reset()}>
+      <button type="button" className="button button-primary cursor-pointer" onClick={() => retry()}>
         <RotateCcw size={18} aria-hidden="true" />
         Try again
       </button>

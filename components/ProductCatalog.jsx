@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { CircleAlert, Search, SearchX } from "lucide-react";
 import { normalizeSpecs } from "../lib/api";
+import styles from "../styles/ProductCatalog.module.css";
 import ProductCard from "./ProductCard";
 import useCustomProducts from "./useCustomProducts";
 
@@ -23,7 +24,7 @@ function matchesSearch(item, query) {
   );
 }
 
-export default function ProductCatalog({ initialProducts, fetchError }) {
+export default function ProductCatalog({ initialProducts }) {
   const { products: customProducts, loading, error } = useCustomProducts();
   const [search, setSearch] = useState("");
   const [brand, setBrand] = useState("All");
@@ -45,26 +46,19 @@ export default function ProductCatalog({ initialProducts, fetchError }) {
       matchesSearch(item, query),
   );
   const count = filteredProducts.length;
-  const noMatches = !loading && products.length > 0 && count === 0;
-  const empty = !loading && !error && !fetchError && !products.length;
+  const noMatches = !loading && count === 0;
 
   return (
     <section aria-labelledby="catalog-title">
       <h2 id="catalog-title" className="sr-only">Browse products</h2>
-      {fetchError && (
-        <p role="alert" className="panel mb-5 flex items-center gap-3 p-5">
-          <CircleAlert className="shrink-0 text-rose-300" aria-hidden="true" />
-          Couldn’t load demo products. {fetchError}
-        </p>
-      )}
       {error && (
         <p role="alert" className="panel mb-5 flex items-center gap-3 p-5">
           <CircleAlert className="shrink-0 text-rose-300" aria-hidden="true" />
           Couldn’t load custom products. {error}
         </p>
       )}
-      <div className="flex flex-col gap-4 md:flex-row md:items-center md:gap-8">
-        <label className="relative flex flex-1 items-center">
+      <search className="flex flex-col gap-4 md:flex-row md:items-center md:gap-8">
+        <label className="relative flex min-w-0 flex-1 items-center">
           <span className="sr-only">Search by product name or spec value</span>
           <Search size={20} aria-hidden="true" className="absolute left-4 text-slate-400" />
           <input
@@ -81,21 +75,21 @@ export default function ProductCatalog({ initialProducts, fetchError }) {
             role="switch"
             checked={specsOnly}
             onChange={(event) => setSpecsOnly(event.target.checked)}
-            className="specs-toggle"
+            className={styles.toggle}
           />
           Only with specs
         </label>
-      </div>
+      </search>
 
       <div className="mt-4 mb-7 flex flex-wrap items-center justify-between gap-4 md:mt-6">
-        <div role="group" aria-label="Filter by brand" className="grid w-full grid-cols-3 gap-2 sm:flex sm:w-auto sm:flex-wrap">
+        <div role="group" aria-label="Filter by brand" className={styles.brands}>
           {["All", ...brands, "Other"].map((option) => (
             <button
               key={option}
               type="button"
               aria-pressed={brand === option}
               onClick={() => setBrand(option)}
-              className="brand-filter"
+              className={styles.brand}
             >
               {option}
             </button>
@@ -113,7 +107,6 @@ export default function ProductCatalog({ initialProducts, fetchError }) {
           ))}
         </div>
       )}
-      {empty && <p className="panel p-6 text-muted">No products are available yet.</p>}
       {noMatches && (
         <div className="panel flex flex-col items-center px-5 py-14 text-center">
           <SearchX className="text-indigo-300" size={36} aria-hidden="true" />

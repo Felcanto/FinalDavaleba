@@ -9,7 +9,7 @@ import {
 import { createProduct, deleteProduct, formatPrice, normalizeSpecs, updateProduct } from "../lib/api";
 import ProductForm from "./ProductForm";
 import ProductImage from "./ProductImage";
-import useCustomProducts, { updateStoredIds } from "./useCustomProducts";
+import useCustomProducts from "./useCustomProducts";
 
 const actionClass = "button button-secondary min-h-11 cursor-pointer gap-2 px-3.5 text-sm disabled:cursor-wait disabled:opacity-60";
 
@@ -67,7 +67,7 @@ function Feedback({ message, error }) {
   );
 }
 
-export default function ManageDashboard({ demoProducts, fetchError }) {
+export default function ManageDashboard({ demoProducts }) {
   const { products, setProducts, loading, error } = useCustomProducts();
   const editorTrigger = useRef(null);
   const [editor, setEditor] = useState({ key: 0 });
@@ -88,18 +88,6 @@ export default function ManageDashboard({ demoProducts, fetchError }) {
     editorTrigger.current?.focus();
   }
 
-  function recordChange(item, action, message) {
-    try {
-      updateStoredIds(item.id, action);
-      setFeedback({ message });
-    } catch {
-      setFeedback({
-        error: true,
-        message: `${message} This browser couldn’t save the ID list. Product ID ${item.id}.`,
-      });
-    }
-  }
-
   async function handleSave(payload) {
     setSaving(true);
     setFeedback(null);
@@ -113,7 +101,7 @@ export default function ManageDashboard({ demoProducts, fetchError }) {
         const created = await createProduct(payload);
         setProducts((items) => [created, ...items]);
         openForm();
-        recordChange(created, "add", `Added ${created.name} to your catalog.`);
+        setFeedback({ message: `Added ${created.name} to your catalog.` });
       }
     } catch (error) {
       setFeedback({ error: true, message: `Couldn’t save the product. ${error.message}` });
@@ -131,7 +119,7 @@ export default function ManageDashboard({ demoProducts, fetchError }) {
       await deleteProduct(item.id);
       setProducts((items) => items.filter((product) => product.id !== item.id));
       if (editor.product?.id === item.id) openForm();
-      recordChange(item, "remove", `Deleted ${item.name}.`);
+      setFeedback({ message: `Deleted ${item.name}.` });
     } catch (error) {
       setFeedback({ error: true, message: `Couldn’t delete ${item.name}. ${error.message}` });
     } finally {
@@ -197,22 +185,16 @@ export default function ManageDashboard({ demoProducts, fetchError }) {
             <LockKeyhole size={14} aria-hidden="true" /> Read-only
           </span>
         </div>
-        {fetchError ? (
-          <p className="panel p-6 text-rose-300" role="alert">{fetchError}</p>
-        ) : demoProducts.length ? (
-          <ul className="panel divide-y divide-line p-5 sm:p-7">
-            {demoProducts.map((item) => (
-              <ProductRow key={item.id} item={item}>
-                <button type="button" className={actionClass} disabled={busy} onClick={() => openForm(item)}>
-                  <CopyPlus size={17} aria-hidden="true" />
-                  Duplicate to Editable<span className="sr-only"> {item.name}</span>
-                </button>
-              </ProductRow>
-            ))}
-          </ul>
-        ) : (
-          <p className="panel p-6 text-muted">No demo products are available.</p>
-        )}
+        <ul className="panel divide-y divide-line p-5 sm:p-7">
+          {demoProducts.map((item) => (
+            <ProductRow key={item.id} item={item}>
+              <button type="button" className={actionClass} disabled={busy} onClick={() => openForm(item)}>
+                <CopyPlus size={17} aria-hidden="true" />
+                Duplicate to Editable<span className="sr-only"> {item.name}</span>
+              </button>
+            </ProductRow>
+          ))}
+        </ul>
       </section>
     </>
   );

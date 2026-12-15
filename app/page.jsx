@@ -7,7 +7,7 @@ import { getProducts } from "../lib/api";
 const features = [
   {
     title: "Organized catalog",
-    description: "Browse by category, from audio gear and peripherals to PC components.",
+    description: "Filter by brand or search for a model, color, or storage capacity.",
     icon: Layers,
     accent: "text-indigo-400",
   },
@@ -26,7 +26,7 @@ const features = [
 ];
 
 export default async function Home() {
-  const { products, error } = await getProducts();
+  const { products } = await getProducts();
 
   return (
     <div className="overflow-clip">
@@ -92,17 +92,11 @@ export default async function Home() {
             View catalog <ArrowRight size={16} aria-hidden="true" />
           </Link>
         </div>
-        {error || products.length === 0 ? (
-          <p className="panel p-6 text-muted">
-            {error || "There’s no featured hardware available yet."}
-          </p>
-        ) : (
-          <div className="product-grid">
-            {products.slice(0, 4).map((item) => (
-              <ProductCard key={item.id} item={item} />
-            ))}
-          </div>
-        )}
+        <div className="product-grid">
+          {products.slice(0, 4).map((item) => (
+            <ProductCard key={item.id} item={item} />
+          ))}
+        </div>
       </section>
     </div>
   );

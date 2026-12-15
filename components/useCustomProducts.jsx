@@ -1,36 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { getProductsByIds } from "../lib/api";
-
-const storageKey = "techvault_custom_ids";
-
-function readIds() {
-  const saved = localStorage.getItem(storageKey);
-  if (!saved) return [];
-
-  let ids;
-  try {
-    ids = JSON.parse(saved);
-  } catch {
-    return [];
-  }
-  if (!Array.isArray(ids)) return [];
-
-  // Never expose edit or delete controls for the API's read-only IDs.
-  const customIds = ids
-    .filter((id) => typeof id === "string" || typeof id === "number")
-    .map((id) => String(id).trim())
-    .filter((id) => id && !/^(?:[1-9]|1[0-3])$/.test(id));
-  return [...new Set(customIds)];
-}
-
-export function updateStoredIds(id, action) {
-  const key = String(id);
-  const ids = readIds().filter((value) => value !== key);
-  if (action === "add") ids.unshift(key);
-  localStorage.setItem(storageKey, JSON.stringify(ids));
-}
+import { customItemsKey, getCustomIds, getProductsByIds } from "../lib/api";
 
 export default function useCustomProducts() {
   const [products, setProducts] = useState([]);
@@ -45,7 +16,7 @@ export default function useCustomProducts() {
       setLoading(true);
       setError("");
       try {
-        const items = await getProductsByIds(readIds());
+        const items = await getProductsByIds(getCustomIds());
         if (request === latestRequest) setProducts(items);
       } catch (error) {
         if (request === latestRequest) {
@@ -57,7 +28,7 @@ export default function useCustomProducts() {
     }
 
     function onStorage(event) {
-      if (event.key === storageKey || event.key === null) load();
+      if (event.key === customItemsKey || event.key === null) load();
     }
 
     load();

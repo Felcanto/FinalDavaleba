@@ -1,0 +1,41 @@
+@reference "./globals.css";
+
+.brands {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.brand {
+  @apply min-h-11 cursor-pointer rounded-full border border-white/12 bg-white/4 px-2 text-sm font-medium text-muted transition-colors hover:border-white/30 hover:text-white;
+}
+
+.brand[aria-pressed="true"] {
+  @apply border-indigo-400/60 bg-indigo-500/25 text-indigo-100;
+}
+
+.toggle {
+  @apply h-6 w-11 cursor-pointer appearance-none rounded-full border border-white/15 bg-slate-700 p-0.5 transition-colors checked:bg-indigo-600;
+}
+
+.toggle::before {
+  content: "";
+  @apply block size-4.5 rounded-full bg-white motion-safe:transition-transform;
+}
+
+.toggle:checked::before {
+  transform: translateX(1.25rem);
+}
+
+@media (width >= 40rem) {
+  .brands {
+    display: flex;
+    flex-wrap: wrap;
+    width: auto;
+  }
+
+  .brand {
+    padding-inline: 1rem;
+  }
+}
